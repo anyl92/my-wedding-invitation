@@ -65,6 +65,8 @@
       '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>',
     play: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
     plus: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    calendar:
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
     music:
       '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
   };
@@ -179,9 +181,27 @@
           )
           .join("")}
       </div>
-      <p class="dday-text fade"></p>`;
+      <p class="dday-text fade"></p>
+      <div class="cal-save fade">
+        <a href="${googleCalendarUrl()}" target="_blank" rel="noopener">${ICON.calendar}구글 캘린더 저장</a>
+        <a href="wedding.ics" download="wedding.ics">${ICON.calendar}휴대폰 캘린더 저장</a>
+      </div>`;
     tickCountdown();
     setInterval(tickCountdown, 1000);
+  }
+  // 구글 캘린더 '일정 추가' 화면 (예식 2시간). 휴대폰 캘린더는 wedding.ics 파일 (날짜가 바뀌면 그 파일도 같이 수정)
+  function googleCalendarUrl() {
+    const t = (h, m) => `${D.year}${pad(D.month)}${pad(D.day)}T${pad(h)}${pad(m)}00`;
+    const v = C.venue;
+    const q = new URLSearchParams({
+      action: "TEMPLATE",
+      text: `${C.groom.name} ♥ ${C.bride.name} 결혼식`,
+      dates: `${t(D.hour, D.minute)}/${t(D.hour + 2, D.minute)}`,
+      ctz: "Asia/Seoul",
+      location: `${v.name} ${v.hall}, ${v.address}`,
+      details: location.origin + location.pathname,
+    });
+    return `https://calendar.google.com/calendar/render?${q}`;
   }
   function tickCountdown() {
     const diff = Math.max(0, weddingTime - Date.now());

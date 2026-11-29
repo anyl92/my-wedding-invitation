@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//my-wedding-invitation//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270220-gangbin-yurim@anyl92.github.io
+DTSTAMP:20261129T000000Z
+DTSTART:20270220T032000Z
+DTEND:20270220T052000Z
+SUMMARY:이강빈 ♥ 안유림 결혼식
+LOCATION:더리버사이드호텔 노벨라홀\, 지하 1층(LL층)\, 서울 서초구 강남대로107길 6
+DESCRIPTION:https://anyl92.github.io/my-wedding-invitation/
+URL:https://anyl92.github.io/my-wedding-invitation/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일은 강빈 ♥ 유림 결혼식이에요
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

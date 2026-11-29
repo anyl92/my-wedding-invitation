@@ -176,6 +176,13 @@ p { margin: 0; }
 .cd-sep { align-self: flex-end; font-size: 24px; line-height: 32px; color: var(--label-2); }
 .dday-text { margin-top: -22px; color: var(--label-2); }
 .dday-text em { font-style: normal; color: var(--dday); }
+.cal-save { display: flex; justify-content: center; gap: 6px; margin-top: -24px; }
+.cal-save a {
+  display: inline-flex; align-items: center; gap: 3px; padding: 4px 10px;
+  border: 1px solid var(--btn-border); border-radius: 999px; background: var(--card);
+  font-size: 12px; line-height: 18px; letter-spacing: -0.3px; color: var(--label-2);
+}
+.cal-save svg { width: 12px; height: 12px; color: var(--label-3); }
 
 /* ───────── 오시는 길 ───────── */
 #location { padding-left: 0; padding-right: 0; gap: 0; }
